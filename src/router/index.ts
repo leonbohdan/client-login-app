@@ -10,6 +10,7 @@ import RegistrationPage from "@/pages/RegistrationPage.vue";
 import LoginPage from "@/pages/LoginPage.vue";
 import ActivationPage from "@/pages/ActivationPage.vue";
 import UsersPage from "@/pages/UsersPage.vue";
+import ProfilePage from "@/pages/ProfilePage.vue";
 import NotFoundPage from "@/pages/NotFoundPage.vue";
 import ForgotPasswordPage from "@/pages/ForgotPasswordPage.vue";
 import EmailSentPage from "@/pages/EmailSentPage.vue";
@@ -54,6 +55,11 @@ const router = createRouter({
     {
       path: "/users",
       component: UsersPage,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: "/profile",
+      component: ProfilePage,
       meta: { requiresAuth: true },
     },
     {

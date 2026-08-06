@@ -36,4 +36,21 @@ export const authService = {
 
   checkResetToken: (resetToken: string) =>
     httpClient.get<{ message: string }>(`/auth/reset-password/${resetToken}`),
+
+  updateName: (userId: string, name: string) =>
+    httpClient.patch<User>(`/users/${userId}`, { name }),
+
+  updatePassword: (
+    userId: string,
+    currentPassword: string,
+    newPassword: string,
+  ) =>
+    httpClient.patch<User>(`/users/${userId}`, {
+      currentPassword,
+      newPassword,
+    }),
+
+  updateEmail: (userId: string, password: string, newEmail: string) =>
+    httpClient.patch<User>(`/users/${userId}`, { password, newEmail }),
 };
+

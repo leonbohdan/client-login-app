@@ -38,22 +38,41 @@ async function logout() {
         <p class="text-on-surface-variant text-sm mt-1">Verified users list</p>
       </div>
 
-      <button class="logout-btn" @click="logout">
-        <svg
-          class="w-4 h-4 mr-2"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-          />
-        </svg>
-        Log Out
-      </button>
+      <div class="flex items-center gap-2">
+        <router-link to="/profile" class="nav-btn">
+          <svg
+            class="w-4 h-4 mr-2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+          Profile
+        </router-link>
+
+        <button class="logout-btn" @click="logout">
+          <svg
+            class="w-4 h-4 mr-2"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+          Log Out
+        </button>
+      </div>
     </div>
 
     <!-- Loading -->
@@ -215,6 +234,27 @@ async function logout() {
   backdrop-filter: blur(8px);
   border: 1px solid color-mix(in srgb, var(--v0-divider) 40%, transparent);
   transition: all 0.2s ease;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--v0-on-surface);
+  background: color-mix(in srgb, var(--v0-surface) 70%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--v0-divider) 40%, transparent);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.nav-btn:hover {
+  background: color-mix(in srgb, var(--v0-primary) 10%, transparent);
+  border-color: color-mix(in srgb, var(--v0-primary) 30%, transparent);
+  color: var(--v0-primary);
 }
 
 .logout-btn:hover {
