@@ -62,7 +62,7 @@ const handleSubmit = async () => {
 
   try {
     const resetToken = route.params.resetToken as string;
-    await authService.resetPassword(resetToken, password.value);
+    await authService.resetPassword(resetToken, password.value, confirmPassword.value);
     isSuccess.value = true;
   } catch (error: any) {
     serverMessage.value =

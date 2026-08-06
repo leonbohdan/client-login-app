@@ -31,8 +31,8 @@ export const authService = {
   forgotPassword: (email: string) =>
     httpClient.post<void>("/auth/reset-password", { email }),
 
-  resetPassword: (resetToken: string, password: string) =>
-    httpClient.post<void>(`/auth/reset-password/${resetToken}`, { password }),
+  resetPassword: (resetToken: string, password: string, confirmation: string) =>
+    httpClient.post<void>(`/auth/reset-password/${resetToken}`, { password, confirmation }),
 
   checkResetToken: (resetToken: string) =>
     httpClient.get<{ message: string }>(`/auth/reset-password/${resetToken}`),
@@ -44,13 +44,15 @@ export const authService = {
     userId: string,
     currentPassword: string,
     newPassword: string,
+    confirmNewPassword: string,
   ) =>
     httpClient.patch<User>(`/users/${userId}`, {
       currentPassword,
       newPassword,
+      confirmNewPassword,
     }),
 
-  updateEmail: (userId: string, password: string, newEmail: string) =>
-    httpClient.patch<User>(`/users/${userId}`, { password, newEmail }),
+  updateEmail: (userId: string, password: string, newEmail: string, confirmNewEmail: string) =>
+    httpClient.patch<User>(`/users/${userId}`, { password, newEmail, confirmNewEmail }),
 };
 

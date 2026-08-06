@@ -206,6 +206,7 @@ async function handlePasswordSubmit() {
       String(user.value.id),
       currentPassword.value,
       newPassword.value,
+      confirmPassword.value,
     );
     passwordSuccess.value = "Password changed successfully";
     currentPassword.value = "";
@@ -245,6 +246,7 @@ async function handleEmailSubmit() {
       String(user.value.id),
       emailPassword.value,
       newEmail.value.trim(),
+      confirmEmail.value.trim(),
     );
     user.value = updated;
     emailSuccess.value =
