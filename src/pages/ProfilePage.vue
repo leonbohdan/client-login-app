@@ -114,7 +114,11 @@ function getPasswordFieldError(field: string) {
     newPassword: newPasswordError.value,
     confirmPassword: confirmPasswordError.value,
   };
-  return passwordServerErrors.value[field] || clientErrors[field] || "";
+  const serverErr = passwordServerErrors.value[field];
+  if (serverErr && typeof serverErr === "string" && serverErr !== "null") {
+    return serverErr;
+  }
+  return clientErrors[field] || "";
 }
 
 function getEmailFieldError(field: string) {
@@ -123,7 +127,11 @@ function getEmailFieldError(field: string) {
     newEmail: newEmailError.value,
     confirmEmail: confirmEmailError.value,
   };
-  return emailServerErrors.value[field] || clientErrors[field] || "";
+  const serverErr = emailServerErrors.value[field];
+  if (serverErr && typeof serverErr === "string" && serverErr !== "null") {
+    return serverErr;
+  }
+  return clientErrors[field] || "";
 }
 
 function clearPasswordServerError(field: string) {
@@ -149,11 +157,11 @@ onMounted(async () => {
     const token = localStorage.getItem("accessToken");
 
     if (token) {
-      const payload = JSON.parse(atob(token.split(".")[1]));
+      const payload = JSON.parse(atob(token.split(".", 2)[1]));
       user.value = users.find((u) => u.id === payload.id) || null;
 
       if (user.value) {
-        newName.value = user.value.name;
+        newName.value = user.value.name || "";
       }
     }
   } catch {
@@ -178,7 +186,7 @@ async function handleNameSubmit() {
       newName.value.trim(),
     );
     user.value = updated;
-    newName.value = updated.name;
+    newName.value = updated.name || "";
     nameSuccess.value = "Name updated successfully";
   } catch (error: any) {
     nameError.value = error?.message || "Failed to update name";
@@ -217,6 +225,7 @@ async function handlePasswordSubmit() {
       newPassword: false,
       confirmPassword: false,
     };
+    passwordServerErrors.value = {};
   } catch (error: any) {
     passwordError.value = error?.message || "Failed to change password";
     if (error?.errors) {
@@ -259,6 +268,7 @@ async function handleEmailSubmit() {
       newEmail: false,
       confirmEmail: false,
     };
+    emailServerErrors.value = {};
   } catch (error: any) {
     emailError.value = error?.message || "Failed to change email";
     if (error?.errors) {
