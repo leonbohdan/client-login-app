@@ -1,25 +1,28 @@
-import { httpClient } from './httpClient'
+import { httpClient } from "./httpClient";
 
 export type User = {
-  id: number
-  name: string
-  email: string
-}
+  id: number;
+  name: string;
+  email: string;
+  activationToken?: string | null;
+};
 
-type LoginResponse = {
-  token: string
-  user: User
-}
+export type LoginResponse = {
+  accessToken: string;
+  user: User;
+};
 
 export const authService = {
   register: (name: string, email: string, password: string) =>
-    httpClient.post<void>('/auth/register', { name, email, password }),
+    httpClient.post<void>("/auth/register", { name, email, password }),
 
   login: (email: string, password: string) =>
-    httpClient.post<LoginResponse>('/auth/login', { email, password }),
+    httpClient.post<LoginResponse>("/auth/login", { email, password }),
 
-  activate: (token: string) =>
-    httpClient.get<{ message: string }>(`/auth/activation/${token}`),
+  activate: (activationToken: string) =>
+    httpClient.get<{ message: string }>(`/auth/activation/${activationToken}`),
 
-  getUsers: () => httpClient.get<User[]>('/users'),
-}
+  getUsers: () => httpClient.get<User[]>("/users"),
+
+  refresh: () => httpClient.get<LoginResponse>("/auth/refresh"),
+};

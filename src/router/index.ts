@@ -28,7 +28,7 @@ const router = createRouter({
       component: LoginPage,
     },
     {
-      path: "/activate/:token",
+      path: "/activate/:activationToken",
       component: ActivationPage,
     },
     {
@@ -44,9 +44,9 @@ const router = createRouter({
 });
 
 router.beforeEach((to) => {
-  const token = localStorage.getItem("token");
+  const accessToken = localStorage.getItem("accessToken");
 
-  if (to.meta.requiresAuth && !token) {
+  if (to.meta.requiresAuth && !accessToken) {
     return { path: "/login" };
   }
 });

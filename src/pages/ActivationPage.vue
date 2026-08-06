@@ -11,16 +11,16 @@
   const errorMessage = ref('')
 
   onMounted(async () => {
-    const token = route.params.token as string
+    const activationToken = route.params.activationToken as string
 
-    if (!token) {
+    if (!activationToken) {
       errorMessage.value = 'Invalid activation link'
       isLoading.value = false
       return
     }
 
     try {
-      await authService.activate(token)
+      await authService.activate(activationToken)
       isActivated.value = true
     } catch (error: any) {
       errorMessage.value = error?.message || 'Activation link has expired'
