@@ -159,6 +159,15 @@ const clearServerError = (field: string) => {
           </p>
         </div>
 
+        <!-- Forgot password link -->
+        <div class="text-right -mt-1">
+          <router-link
+            to="/forgot-password"
+            class="text-sm text-primary hover:underline font-medium"
+            >Forgot password?</router-link
+          >
+        </div>
+
         <!-- Submit -->
         <button type="submit" :disabled="isLoading" class="submit-btn w-full">
           <svg

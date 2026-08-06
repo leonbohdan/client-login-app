@@ -11,6 +11,9 @@ import LoginPage from "@/pages/LoginPage.vue";
 import ActivationPage from "@/pages/ActivationPage.vue";
 import UsersPage from "@/pages/UsersPage.vue";
 import NotFoundPage from "@/pages/NotFoundPage.vue";
+import ForgotPasswordPage from "@/pages/ForgotPasswordPage.vue";
+import EmailSentPage from "@/pages/EmailSentPage.vue";
+import ResetPasswordPage from "@/pages/ResetPasswordPage.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -32,6 +35,21 @@ const router = createRouter({
     {
       path: "/activate/:activationToken",
       component: ActivationPage,
+    },
+    {
+      path: "/forgot-password",
+      component: ForgotPasswordPage,
+      meta: { guestOnly: true },
+    },
+    {
+      path: "/email-sent",
+      component: EmailSentPage,
+      meta: { guestOnly: true },
+    },
+    {
+      path: "/reset-password/:resetToken",
+      component: ResetPasswordPage,
+      meta: { guestOnly: true },
     },
     {
       path: "/users",

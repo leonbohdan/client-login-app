@@ -1,9 +1,6 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
-import { useRouter } from "vue-router";
 import { authService } from "@/services/authService";
-
-const router = useRouter();
 
 const name = ref("");
 const email = ref("");

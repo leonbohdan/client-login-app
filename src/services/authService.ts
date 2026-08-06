@@ -27,4 +27,13 @@ export const authService = {
   refresh: () => httpClient.get<LoginResponse>("/auth/refresh"),
 
   logout: () => httpClient.post<void>("/auth/logout", {}),
+
+  forgotPassword: (email: string) =>
+    httpClient.post<void>("/auth/reset-password", { email }),
+
+  resetPassword: (resetToken: string, password: string) =>
+    httpClient.post<void>(`/auth/reset-password/${resetToken}`, { password }),
+
+  checkResetToken: (resetToken: string) =>
+    httpClient.get<{ message: string }>(`/auth/reset-password/${resetToken}`),
 };
