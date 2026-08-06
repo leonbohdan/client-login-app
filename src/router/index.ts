@@ -22,10 +22,12 @@ const router = createRouter({
     {
       path: "/registration",
       component: RegistrationPage,
+      meta: { guestOnly: true },
     },
     {
       path: "/login",
       component: LoginPage,
+      meta: { guestOnly: true },
     },
     {
       path: "/activate/:activationToken",
@@ -48,6 +50,10 @@ router.beforeEach((to) => {
 
   if (to.meta.requiresAuth && !accessToken) {
     return { path: "/login" };
+  }
+
+  if (to.meta.guestOnly && accessToken) {
+    return { path: "/users" };
   }
 });
 

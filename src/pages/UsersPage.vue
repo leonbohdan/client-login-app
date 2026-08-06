@@ -19,9 +19,13 @@ onMounted(async () => {
   }
 });
 
-function logout() {
-  localStorage.removeItem("accessToken");
-  router.push("/login");
+async function logout() {
+  try {
+    await authService.logout();
+  } finally {
+    localStorage.removeItem("accessToken");
+    router.push("/login");
+  }
 }
 </script>
 

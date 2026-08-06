@@ -25,4 +25,6 @@ export const authService = {
   getUsers: () => httpClient.get<User[]>("/users"),
 
   refresh: () => httpClient.get<LoginResponse>("/auth/refresh"),
+
+  logout: () => httpClient.post<void>("/auth/logout", {}),
 };
